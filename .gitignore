@@ -1,0 +1,81 @@
+# ==========================================
+# TBLauncher (.NET 8 WPF + WebView2 + Inno Setup)
+# ==========================================
+
+# .NET / C# Build Outputs
+bin/
+obj/
+out/
+publish/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Installer Build Outputs & Published Binaries (upload these to GitHub Releases instead)
+TBLauncher-Setup.exe
+TBLauncher-Setup-*.exe
+installer/publish/
+installer/output/
+*.exe
+*.dll
+*.pdb
+
+# WebView2 & Launcher Runtime Data
+*.WebView2/
+EBWebView/
+.tblauncher/
+crash-reports/
+
+# Visual Studio / VS Code / Rider
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.rsuser
+*.DotSettings.user
+
+# NuGet & Test Outputs
+*.nupkg
+*.snupkg
+**/packages/*
+!**/packages/build/
+TestResults/
+coverage*.xml
+*.trx
+
+# Certificates & Secrets (NEVER commit signing keys or tokens)
+*.pfx
+*.p12
+*.cer
+*.key
+*.snk
+.env
+.env.*
+accounts.json
+settings.json
+
+# OS & Temp Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+*.tmp
+*.temp
+*.part
+*.bak
+*.log

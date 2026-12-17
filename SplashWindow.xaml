@@ -1,0 +1,199 @@
+<Window x:Class="TLauncher.SplashWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TBLauncher"
+        Icon="pack://application:,,,/assets/tblauncher.ico"
+        Width="300"
+        Height="420"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        ShowInTaskbar="True"
+        Topmost="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        UseLayoutRounding="True">
+    <Window.Resources>
+        <Style x:Key="SplashCloseButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="28" />
+            <Setter Property="Height" Value="28" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#7A94B8" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="BtnBorder"
+                                CornerRadius="8"
+                                Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Margin="0,-1,0,0" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BtnBorder" Property="Background" Value="#2AEF4444" />
+                                <Setter Property="Foreground" Value="#FCA5A5" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="BtnBorder" Property="Background" Value="#42EF4444" />
+                                <Setter Property="Foreground" Value="#FEE2E2" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="Transparent">
+        <!-- Soft drop shadow kept on sibling layer so card text & logo stay razor-sharp -->
+        <Border Margin="14"
+                CornerRadius="16"
+                Background="#051022"
+                IsHitTestVisible="False">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="22"
+                                  ShadowDepth="6"
+                                  Direction="270"
+                                  Opacity="0.6"
+                                  Color="#000000" />
+            </Border.Effect>
+        </Border>
+
+        <!-- Main vertical minimal card -->
+        <Border x:Name="CardBorder"
+                Margin="14"
+                CornerRadius="16"
+                BorderThickness="1"
+                BorderBrush="#3838BDF8"
+                SnapsToDevicePixels="True"
+                MouseLeftButtonDown="CardBorder_MouseLeftButtonDown">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                    <GradientStop Color="#081A33" Offset="0.0" />
+                    <GradientStop Color="#051022" Offset="0.55" />
+                    <GradientStop Color="#030914" Offset="1.0" />
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <Grid>
+                <!-- Minimal top-right close button -->
+                <Button x:Name="CloseButton"
+                        Content="×"
+                        Style="{StaticResource SplashCloseButtonStyle}"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Margin="0,12,12,0"
+                        ToolTip="Kapat"
+                        Click="CloseButton_Click" />
+
+                <!-- Centerpiece: logo + title + version -->
+                <StackPanel VerticalAlignment="Center"
+                            HorizontalAlignment="Center"
+                            Margin="0,-24,0,0">
+                    <Grid Width="168"
+                          Height="140"
+                          HorizontalAlignment="Center">
+                        <!-- Subtle soft blue radial glow behind logo -->
+                        <Ellipse Width="168"
+                                 Height="168"
+                                 HorizontalAlignment="Center"
+                                 VerticalAlignment="Center"
+                                 IsHitTestVisible="False">
+                            <Ellipse.Fill>
+                                <RadialGradientBrush GradientOrigin="0.5,0.5"
+                                                     Center="0.5,0.5"
+                                                     RadiusX="0.5"
+                                                     RadiusY="0.5">
+                                    <GradientStop Color="#3638BDF8" Offset="0.0" />
+                                    <GradientStop Color="#161D63FF" Offset="0.48" />
+                                    <GradientStop Color="#00051022" Offset="1.0" />
+                                </RadialGradientBrush>
+                            </Ellipse.Fill>
+                        </Ellipse>
+
+                        <!-- Crisp 88x88 logo with rounded corners -->
+                        <Border Width="88"
+                                Height="88"
+                                CornerRadius="20"
+                                BorderThickness="1"
+                                BorderBrush="#2E38BDF8"
+                                Background="#071529"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                SnapsToDevicePixels="True">
+                            <Image x:Name="LogoImage"
+                                   Width="86"
+                                   Height="86"
+                                   Stretch="UniformToFill"
+                                   RenderOptions.BitmapScalingMode="HighQuality">
+                                <Image.Clip>
+                                    <RectangleGeometry Rect="0,0,86,86"
+                                                       RadiusX="19"
+                                                       RadiusY="19" />
+                                </Image.Clip>
+                            </Image>
+                        </Border>
+                    </Grid>
+
+                    <TextBlock Text="TBLauncher"
+                               FontFamily="Segoe UI"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               Foreground="#F0F6FF"
+                               HorizontalAlignment="Center"
+                               Margin="0,4,0,0" />
+
+                    <TextBlock Text="v1.2"
+                               FontFamily="Segoe UI"
+                               FontSize="12"
+                               FontWeight="Medium"
+                               Foreground="#7FA6D6"
+                               HorizontalAlignment="Center"
+                               Margin="0,4,0,0" />
+                </StackPanel>
+
+                <!-- Bottom section: calm status text + minimal 5px progress bar -->
+                <StackPanel VerticalAlignment="Bottom"
+                            Margin="28,0,28,32">
+                    <TextBlock x:Name="StatusText"
+                               Text="Başlatılıyor..."
+                               FontFamily="Segoe UI"
+                               FontSize="12"
+                               Foreground="#9BB4D4"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,12" />
+
+                    <Border x:Name="ProgressTrack"
+                            Height="5"
+                            CornerRadius="2.5"
+                            Background="#0A1930"
+                            SnapsToDevicePixels="True"
+                            SizeChanged="ProgressTrack_SizeChanged">
+                        <Border x:Name="ProgressFill"
+                                Height="5"
+                                Width="0"
+                                HorizontalAlignment="Left"
+                                CornerRadius="2.5"
+                                SnapsToDevicePixels="True">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                    <GradientStop Color="#1D63FF" Offset="0.0" />
+                                    <GradientStop Color="#38BDF8" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                        </Border>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

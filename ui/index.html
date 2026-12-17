@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TBLauncher</title>
+  <link rel="stylesheet" href="styles.css?v=11" />
+</head>
+<body class="anim-subtle" data-theme="ocean">
+  <!-- Multi-Layered Animated Backdrop -->
+  <div class="bg-root" aria-hidden="true">
+    <div class="bg-ocean-sky"></div>
+    <div class="bg-caustics"></div>
+    <canvas id="ocean-canvas" class="bg-ocean-canvas"></canvas>
+    <div class="bg-horizon-glow"></div>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <!-- Frameless Window Titlebar -->
+  <header class="titlebar" id="titlebar">
+    <div class="titlebar-drag" id="titlebar-drag">
+      <img src="/assets/logo.png" alt="TBLauncher" class="titlebar-logo" decoding="async" />
+      <span class="titlebar-brand">TBLauncher</span>
+      <span class="version-pill" id="titlebar-version-pill">v1.1.0</span>
+      <span class="discord-pill" id="discord-safe-pill"></span>
+      <button type="button" id="btn-update-banner" class="update-pill hidden"></button>
+    </div>
+
+    <div class="titlebar-controls">
+      <button type="button" id="btn-theme-pill" class="theme-pill" aria-label="Temayı Değiştir / Switch Theme">OCEAN</button>
+      <button id="btn-lang-toggle" class="tb-pill-btn" aria-label="Dil / Language">TR</button>
+      <span class="tb-sep" aria-hidden="true"></span>
+      <button id="btn-win-min" class="tb-btn" aria-label="Küçült">
+        <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+          <line x1="2" y1="6" x2="10" y2="6" />
+        </svg>
+      </button>
+      <button id="btn-win-max" class="tb-btn" aria-label="Büyüt">
+        <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.35">
+          <rect x="2.2" y="2.2" width="7.6" height="7.6" rx="0.9" />
+        </svg>
+      </button>
+      <button id="btn-win-close" class="tb-btn tb-close" aria-label="Kapat">
+        <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round">
+          <line x1="2.5" y1="2.5" x2="9.5" y2="9.5" />
+          <line x1="9.5" y1="2.5" x2="2.5" y2="9.5" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Fixed Launcher Left Rail -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <!-- Player Profile Card -->
+        <button class="account-mini" id="sidebar-account-btn" aria-label="Hesap Değiştir">
+          <div class="avatar-outer">
+            <div class="avatar-wrap" id="sidebar-avatar"></div>
+            <span class="account-status-dot" id="sidebar-account-dot" aria-hidden="true"></span>
+          </div>
+          <div class="account-mini-meta">
+            <div class="account-mini-name" id="sidebar-account-name" data-i18n="no_account">Hesap Seçilmedi</div>
+            <div class="account-mini-type" id="sidebar-account-type" data-i18n="click_to_signin">Giriş yap</div>
+          </div>
+          <svg class="account-chevron" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6,4 10,8 6,12" />
+          </svg>
+        </button>
+
+        <div class="rail-divider"></div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" data-tab="play">
+            <span class="nav-icon">
+              <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5.25,3.5 14.25,9 5.25,14.5" />
+              </svg>
+            </span>
+            <span data-i18n="nav_play">Oyna</span>
+          </button>
+
+          <button class="nav-item" data-tab="instances">
+            <span class="nav-icon">
+              <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="3" width="5.5" height="5.5" rx="1.2" />
+                <rect x="10" y="3" width="5.5" height="5.5" rx="1.2" />
+                <rect x="2.5" y="10.5" width="5.5" height="5.5" rx="1.2" />
+                <rect x="10" y="10.5" width="5.5" height="5.5" rx="1.2" />
+              </svg>
+            </span>
+            <span data-i18n="nav_instances">Yüklemeler</span>
+          </button>
+
+          <button class="nav-item" data-tab="modrinth">
+            <span class="nav-icon">
+              <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 2.25 15 5.6v6.8L9 15.75 3 12.4V5.6z" />
+                <path d="M3 5.6 9 9l6-3.4" />
+                <line x1="9" y1="9" x2="9" y2="15.75" />
+              </svg>
+            </span>
+            <span data-i18n="nav_modrinth">Modrinth</span>
+          </button>
+
+          <button class="nav-item" data-tab="accounts">
+            <span class="nav-icon">
+              <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="6" r="3" />
+                <path d="M3.5 15c.9-2.6 3-4 5.5-4s4.6 1.4 5.5 4" />
+              </svg>
+            </span>
+            <span data-i18n="nav_accounts">Hesaplar</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="rail-divider"></div>
+        <nav class="nav-list">
+          <button class="nav-item" data-tab="console">
+            <span class="nav-icon">
+              <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.25" y="3.25" width="13.5" height="11.5" rx="2" />
+                <polyline points="5.5,7.25 7.75,9.25 5.5,11.25" />
+                <line x1="9.5" y1="11.25" x2="12.5" y2="11.25" />
+              </svg>
+            </span>
+            <span data-i18n="nav_console">Konsol</span>
+            <span id="console-live-dot" class="live-dot hidden"></span>
+          </button>
+
+          <button class="nav-item" data-tab="settings">
+            <span class="nav-icon">
+              <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="9" r="2.5" />
+                <path d="M9 2.5v1.8M9 13.7v1.8M3.4 5.8l1.6.9M13 11.3l1.6.9M3.4 12.2l1.6-.9M13 6.7l1.6-.9" />
+              </svg>
+            </span>
+            <span data-i18n="nav_settings">Ayarlar</span>
+          </button>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main View Area -->
+    <main class="main-content" id="main-content">
+      <!-- TAB: PLAY (Open Ocean Stage + Bottom Launch Strip) -->
+      <section class="tab-panel active" id="tab-play">
+        <div class="play-stage">
+          <!-- Top-Left Active Profile Overlay -->
+          <div class="stage-overlay-top">
+            <div class="hero-top-row">
+              <div class="hero-status-pill" id="hero-status-pill">
+                <span class="status-pulse-dot" aria-hidden="true"></span>
+                <span id="hero-instance-meta" data-i18n="hero_ready">Başlatmaya hazır.</span>
+              </div>
+              <div class="hero-badges" id="hero-badges"></div>
+            </div>
+            <h1 class="hero-title" id="hero-instance-name">TBLauncher Fabric 1.21.4</h1>
+            <p class="hero-subline" id="hero-subline" data-i18n="instances_hint">Her profil için sürüm ve başlatma klasörünü ayrı belirleyebilirsin.</p>
+          </div>
+
+          <!-- Bottom Compact Profile Switcher -->
+          <div class="stage-profiles-strip">
+            <div class="strip-head">
+              <span class="strip-label" data-i18n="your_instances">Profiller</span>
+              <span class="count-pill" id="instances-count-label">0</span>
+            </div>
+            <div class="instance-grid" id="home-instance-grid"></div>
+          </div>
+        </div>
+
+        <!-- Classic Bottom Launch Footer -->
+        <footer class="launcher-footer">
+          <div class="footer-left">
+            <label class="footer-field-label" for="play-instance-select" data-i18n="selected_profile_label">SEÇİLİ PROFİL</label>
+            <select id="play-instance-select" class="select-input launch-select" data-dropdown-dir="up" aria-label="Profil Seç"></select>
+          </div>
+
+          <div class="footer-center">
+            <button id="btn-launch" class="btn-play" aria-label="Oyna">
+              <canvas id="btn-play-canvas" class="btn-play-ocean" aria-hidden="true"></canvas>
+              <span class="btn-play-shine" aria-hidden="true"></span>
+              <span class="btn-play-icon" id="btn-launch-icon" aria-hidden="true">
+                <svg viewBox="0 0 18 18" width="16" height="16" fill="currentColor">
+                  <polygon points="4.5,3 15,9 4.5,15" />
+                </svg>
+              </span>
+              <span class="btn-play-text" id="btn-launch-label" data-i18n="play_now">OYNA</span>
+            </button>
+          </div>
+
+          <div class="footer-right">
+            <button id="btn-hero-open-folder" class="btn-secondary footer-btn" aria-label="Oyun Klasörünü Aç">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1.75 4.25c0-.69.56-1.25 1.25-1.25h3.1l1.3 1.5H13c.69 0 1.25.56 1.25 1.25v6c0 .69-.56 1.25-1.25 1.25H3c-.69 0-1.25-.56-1.25-1.25z" />
+              </svg>
+              <span id="hero-folder-label">Klasör</span>
+            </button>
+            <button id="btn-open-new-instance" class="btn-secondary footer-btn btn-accent-outline" data-i18n="new_instance">+ Yeni Profil</button>
+          </div>
+
+          <!-- Docked Progress Bar -->
+          <div class="progress-card hidden" id="launch-progress-card">
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="progress-meta-bar">
+              <span id="progress-stage-label">Hazırlanıyor...</span>
+              <span id="progress-detail-label" class="progress-detail"></span>
+              <span id="progress-percent-label">0%</span>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- TAB: INSTANCES & FOLDERS -->
+      <section class="tab-panel padded-panel" id="tab-instances">
+        <div class="content-container">
+          <div class="page-header">
+            <div>
+              <h1 data-i18n="nav_instances">Yüklemeler</h1>
+              <p class="muted" data-i18n="instances_subtitle">Başlatma klasörünü, RAM miktarını ve yüklü modları düzenle.</p>
+            </div>
+            <div class="btn-row">
+              <select id="manage-instance-select" class="select-input"></select>
+              <button id="btn-manage-new-instance" class="btn-primary" data-i18n="new_instance">+ Yeni Profil</button>
+            </div>
+          </div>
+
+          <div class="split-layout">
+            <div class="surface panel-box">
+              <div class="section-header">
+                <h2 data-i18n="instance_settings">Profil Ayarları</h2>
+              </div>
+
+              <div class="form-grid" id="instance-editor-form">
+                <div class="form-group">
+                  <label for="edit-inst-name" data-i18n="instance_name">Profil Adı</label>
+                  <input type="text" id="edit-inst-name" class="text-input" />
+                </div>
+
+                <div class="form-group">
+                  <label for="edit-inst-gamedir" data-i18n="launch_folder_label">Başlatma Klasörü</label>
+                  <div class="input-with-btn">
+                    <input type="text" id="edit-inst-gamedir" class="text-input flex-1" data-i18n-placeholder="launch_folder_placeholder" placeholder="Varsayılan izole klasör (.tblauncher/instances/...)" />
+                    <button type="button" id="btn-browse-edit-gamedir" class="btn-secondary" data-i18n="browse_btn">Gözat</button>
+                  </div>
+                  <div class="preset-row">
+                    <button type="button" id="btn-preset-edit-isolated" class="chip-btn" data-i18n="preset_isolated">İzole Klasör</button>
+                    <button type="button" id="btn-preset-edit-mc" class="chip-btn" data-i18n="preset_minecraft">.minecraft Kullan</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="edit-inst-ram">
+                    <span data-i18n="allocated_ram">Ayrılan RAM</span>:
+                    <strong class="mono-val" id="edit-inst-ram-label">4096 MB</strong>
+                  </label>
+                  <input type="range" id="edit-inst-ram" min="1024" max="16384" step="512" value="4096" />
+                </div>
+
+                <div class="form-group">
+                  <label for="edit-inst-jvm" data-i18n="jvm_args">JVM Argümanları</label>
+                  <input type="text" id="edit-inst-jvm" class="text-input" placeholder="-XX:+UseG1GC" />
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="edit-inst-width" data-i18n="win_width">Genişlik</label>
+                    <input type="number" id="edit-inst-width" class="text-input" placeholder="1280" />
+                  </div>
+                  <div class="form-group">
+                    <label for="edit-inst-height" data-i18n="win_height">Yükseklik</label>
+                    <input type="number" id="edit-inst-height" class="text-input" placeholder="720" />
+                  </div>
+                </div>
+
+                <div class="btn-row pt-4">
+                  <button id="btn-save-instance" class="btn-primary" data-i18n="save_changes">Kaydet</button>
+                  <button id="btn-open-inst-folder" class="btn-secondary" data-i18n="open_folder">Klasörü Aç</button>
+                  <button id="btn-delete-instance" class="btn-danger" data-i18n="delete_instance">Sil</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="surface panel-box">
+              <div class="section-header">
+                <div class="row-gap">
+                  <h2 data-i18n="installed_mods">Yüklü Modlar</h2>
+                  <span class="count-pill" id="installed-mods-count">0</span>
+                </div>
+                <div class="btn-row">
+                  <button id="btn-update-all-mods" class="btn-secondary small btn-accent-outline" data-i18n="update_all_mods">Tümünü Güncelle</button>
+                  <button id="btn-go-modrinth" class="btn-primary small" data-i18n="add_from_modrinth">+ Modrinth</button>
+                  <button id="btn-refresh-mods" class="btn-secondary small" data-i18n="refresh">Yenile</button>
+                </div>
+              </div>
+              <div class="installed-mods-list" id="installed-mods-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: MODRINTH STORE -->
+      <section class="tab-panel padded-panel" id="tab-modrinth">
+        <div class="content-container">
+          <div class="page-header">
+            <div>
+              <h1 data-i18n="nav_modrinth">Modrinth</h1>
+              <p class="muted" data-i18n="modrinth_subtitle">Sürüm ve loader filtresiyle doğrudan seçili profile kur.</p>
+            </div>
+            <div class="store-target">
+              <label class="muted" for="store-target-instance" data-i18n="target_instance">Hedef Profil:</label>
+              <select id="store-target-instance" class="select-input"></select>
+            </div>
+          </div>
+
+          <div class="store-toolbar surface">
+            <div class="store-row">
+              <div class="segmented" id="store-type-tabs">
+                <button class="seg-btn active" data-ptype="mod" data-i18n="mods">Modlar</button>
+                <button class="seg-btn" data-ptype="shader" data-i18n="shaders">Shaderlar</button>
+                <button class="seg-btn" data-ptype="resourcepack" data-i18n="resourcepacks">Kaynak Paketleri</button>
+              </div>
+              <input type="text" id="store-search-input" class="text-input flex-1" data-i18n-placeholder="search_modrinth" placeholder="Modrinth'te ara (Sodium, Iris, Fabric API)..." />
+              <select id="store-category-select" class="select-input">
+                <option value="" data-i18n="cat_all">Tüm Kategoriler</option>
+                <option value="optimization">Optimization</option>
+                <option value="utility">Utility</option>
+                <option value="library">Library</option>
+                <option value="technology">Technology</option>
+                <option value="magic">Magic</option>
+                <option value="worldgen">Worldgen</option>
+                <option value="decoration">Decoration</option>
+              </select>
+              <select id="store-sort-select" class="select-input">
+                <option value="downloads" data-i18n="sort_downloads">En Çok İndirilen</option>
+                <option value="relevance" data-i18n="sort_relevance">Alaka Düzeyi</option>
+                <option value="updated" data-i18n="sort_updated">Son Güncellenen</option>
+                <option value="follows" data-i18n="sort_follows">Popüler</option>
+              </select>
+              <button id="btn-store-search" class="btn-primary" data-i18n="search_btn">Ara</button>
+            </div>
+          </div>
+
+          <div class="mod-store-grid" id="modrinth-results"></div>
+
+          <div class="store-pagination surface hidden" id="modrinth-pagination">
+            <div class="pagination-info" id="modrinth-page-info"></div>
+            <div class="pagination-controls" id="modrinth-page-buttons"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: ACCOUNTS -->
+      <section class="tab-panel padded-panel" id="tab-accounts">
+        <div class="content-container">
+          <div class="page-header">
+            <div>
+              <h1 data-i18n="accounts_title">Hesaplar</h1>
+              <p class="muted" data-i18n="accounts_subtitle">Çevrimdışı veya Microsoft hesaplarını yönet ve tek tıkla geçiş yap.</p>
+            </div>
+          </div>
+
+          <div class="split-layout">
+            <div class="surface panel-box">
+              <h2 data-i18n="add_offline_title">Çevrimdışı Hesap</h2>
+              <p class="muted" data-i18n="offline_desc">LAN veya çevrimdışı oturum için oyuncu adı ekle.</p>
+              <div class="store-row">
+                <input type="text" id="offline-username-input" class="text-input flex-1" maxlength="16" data-i18n-placeholder="offline_placeholder" placeholder="Oyuncu adı (3-16 karakter)..." />
+                <button id="btn-add-offline" class="btn-primary" data-i18n="create_offline">Hesap Ekle</button>
+              </div>
+            </div>
+
+            <div class="surface panel-box">
+              <h2 data-i18n="microsoft_title">Microsoft Hesabı</h2>
+              <p class="muted" data-i18n="microsoft_desc">Resmi sunucular ve skin desteği için Microsoft oturumu aç.</p>
+              <div class="btn-row">
+                <button id="btn-add-microsoft" class="btn-secondary" data-i18n="add_microsoft">+ Microsoft ile Giriş</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-layout">
+            <div class="surface panel-box">
+              <div class="section-header">
+                <h2 data-i18n="saved_accounts">Kayıtlı Hesaplar</h2>
+                <span class="count-pill" id="accounts-count-pill">0</span>
+              </div>
+              <div class="account-cards" id="accounts-list"></div>
+            </div>
+
+            <div class="surface panel-box skin-studio-panel">
+              <div class="section-header">
+                <div>
+                  <h2 data-i18n="skin_studio_title">3D Skin Yöneticisi</h2>
+                  <p class="muted" id="skin-studio-subtitle" data-i18n="skin_studio_hint">Modeli fareyle sürükleyerek döndürün.</p>
+                </div>
+                <div class="segmented" id="skin-variant-tabs">
+                  <button type="button" class="seg-btn active" data-variant="classic">Steve (4px)</button>
+                  <button type="button" class="seg-btn" data-variant="slim">Alex (3px)</button>
+                </div>
+              </div>
+              <div class="skin-canvas-stage">
+                <canvas id="skin-3d-canvas" width="260" height="310"></canvas>
+              </div>
+              <div class="btn-row">
+                <button type="button" id="btn-upload-skin-png" class="btn-primary flex-1" data-i18n="upload_skin_btn">PNG Skin Seç &amp; Uygula</button>
+                <button type="button" id="btn-toggle-skin-walk" class="btn-secondary" data-i18n="toggle_walk_btn">Yürüyüş</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: CONSOLE -->
+      <section class="tab-panel padded-panel" id="tab-console">
+        <div class="content-container">
+          <div class="surface panel-box console-box">
+            <div class="section-header">
+              <div class="row-gap">
+                <h2 data-i18n="live_console">Oyun Konsolu</h2>
+                <button type="button" id="console-mclogs-chip" class="mclogs-link-chip hidden"></button>
+              </div>
+              <div class="btn-row">
+                <button type="button" id="btn-console-mclogs" class="btn-primary small" data-i18n="upload_mclogs_btn">mclo.gs'ye Yükle</button>
+                <button id="btn-console-copy" class="btn-secondary small" data-i18n="copy_logs">Kopyala</button>
+                <button id="btn-console-clear" class="btn-secondary small" data-i18n="clear_logs">Temizle</button>
+                <button id="btn-console-kill" class="btn-danger small hidden" data-i18n="kill_game">Oyunu Durdur</button>
+              </div>
+            </div>
+            <div class="console-toolbar">
+              <div class="console-filter-pills" id="console-level-filters">
+                <button type="button" class="console-pill active" data-level="all">
+                  <span data-i18n="all_option">Tümü</span>
+                  <span class="console-pill-count" id="console-count-all">0</span>
+                </button>
+                <button type="button" class="console-pill level-info" data-level="info">
+                  <span>INFO</span>
+                  <span class="console-pill-count" id="console-count-info">0</span>
+                </button>
+                <button type="button" class="console-pill level-warn" data-level="warn">
+                  <span>WARN</span>
+                  <span class="console-pill-count" id="console-count-warn">0</span>
+                </button>
+                <button type="button" class="console-pill level-error" data-level="error">
+                  <span>ERROR</span>
+                  <span class="console-pill-count" id="console-count-error">0</span>
+                </button>
+              </div>
+              <div class="console-search-wrap">
+                <svg class="console-search-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="7" cy="7" r="4.5" />
+                  <line x1="10.4" y1="10.4" x2="13.8" y2="13.8" />
+                </svg>
+                <input type="text" id="console-search-input" class="text-input console-search-input" data-i18n-placeholder="console_search_placeholder" placeholder="Loglarda ara..." />
+              </div>
+            </div>
+            <pre class="console-output" id="console-output"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: SETTINGS -->
+      <section class="tab-panel padded-panel" id="tab-settings">
+        <div class="content-container">
+          <div class="page-header">
+            <div>
+              <h1 data-i18n="general_settings">Ayarlar</h1>
+              <p class="muted" data-i18n="settings_subtitle">Başlatma davranışı, veri klasörü, görünüm ve indirme ayarları.</p>
+            </div>
+            <button id="btn-save-settings" class="btn-primary" data-i18n="save_settings">Ayarları Kaydet</button>
+          </div>
+
+          <div class="split-layout">
+            <div class="surface panel-box">
+              <h2 data-i18n="behavior_card_title">Başlatma &amp; Klasör</h2>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="set-launch-behavior" data-i18n="launch_behavior_label">Oyun Başladığında Launcher</label>
+                  <select id="set-launch-behavior" class="select-input">
+                    <option value="keep_open" data-i18n="lb_keep_open">Açık Kalsın</option>
+                    <option value="hide_restore" data-i18n="lb_hide_restore">Gizlensin (Kapanınca Geri Açılsın)</option>
+                    <option value="close" data-i18n="lb_close">Tamamen Kapansın</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label data-i18n="data_dir_label">Veri Klasörü (.tblauncher)</label>
+                  <div class="input-with-btn">
+                    <input type="text" id="set-data-dir-display" class="text-input flex-1" readonly />
+                    <button type="button" id="btn-open-data-folder" class="btn-secondary" data-i18n="open_folder">Klasörü Aç</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="set-default-ram">
+                    <span data-i18n="default_ram_label">Varsayılan RAM</span>:
+                    <strong class="mono-val" id="set-default-ram-val">4096 MB</strong>
+                  </label>
+                  <input type="range" id="set-default-ram" min="1024" max="16384" step="512" value="4096" />
+                </div>
+
+                <div class="form-group checkbox-row">
+                  <input type="checkbox" id="set-show-snapshots" />
+                  <label for="set-show-snapshots" data-i18n="show_snapshots">Snapshot sürümlerini göster</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="surface panel-box">
+              <h2 data-i18n="appearance_card_title">Görünüm, Dil &amp; İndirme</h2>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="set-language" data-i18n="language_label">Dil / Language</label>
+                  <select id="set-language" class="select-input">
+                    <option value="tr">Türkçe (TR)</option>
+                    <option value="en">English (EN)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="set-theme" data-i18n="theme_label">Tema / Theme</label>
+                  <select id="set-theme" class="select-input">
+                    <option value="ocean" data-i18n="theme_ocean">Okyanus (Ocean)</option>
+                    <option value="night" data-i18n="theme_night">Gece (Night)</option>
+                    <option value="lava" data-i18n="theme_lava">Lav (Lava)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="set-anim-mode" data-i18n="anim_mode_label">Arayüz &amp; Deniz Animasyonu</label>
+                  <select id="set-anim-mode" class="select-input">
+                    <option value="full" data-i18n="anim_full">Akıcı (Tam Deniz Animasyonu)</option>
+                    <option value="subtle" data-i18n="anim_subtle">Dengeli (Önerilen)</option>
+                    <option value="static" data-i18n="anim_static">Durgun (Maks. Performans)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="set-concurrency">
+                    <span data-i18n="concurrency_label">Paralel İndirme Sayısı</span>:
+                    <strong class="mono-val" id="set-concurrency-val">16</strong>
+                  </label>
+                  <input type="range" id="set-concurrency" min="4" max="32" step="2" value="16" />
+                </div>
+                <div class="form-group checkbox-row">
+                  <input type="checkbox" id="set-discord-safe" checked />
+                  <label for="set-discord-safe" data-i18n="discord_safe_label">Discord &amp; Ekran Paylaşımı Uyumluluğu (Sıfır Takılma / Siyah Ekran Koruması)</label>
+                </div>
+                <div class="form-group checkbox-row">
+                  <input type="checkbox" id="set-discord-rpc" checked />
+                  <label for="set-discord-rpc" data-i18n="discord_rpc_label">Discord Rich Presence (Oynadığın profili Discord durumunda göster)</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-layout">
+            <div class="surface panel-box">
+              <h2 data-i18n="updater_card_title">Discord RPC &amp; Otomatik Güncelleyici</h2>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="set-discord-app-id" data-i18n="discord_appid_label">Discord Application ID (İsteğe Bağlı)</label>
+                  <input type="text" id="set-discord-app-id" class="text-input" placeholder="Varsayılan TBLauncher RPC ID kullanılır" />
+                </div>
+                <div class="form-group">
+                  <label for="set-update-repo" data-i18n="update_repo_label">GitHub Güncelleme Deposu (kullanici/repo)</label>
+                  <div class="input-with-btn">
+                    <input type="text" id="set-update-repo" class="text-input flex-1" placeholder="ornek: kullanici/TBLauncher" />
+                    <button type="button" id="btn-check-update-now" class="btn-secondary" data-i18n="check_update_btn">Güncelleme Kontrol Et</button>
+                  </div>
+                </div>
+                <div id="updater-status-line" class="muted" style="font-size:12px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-layout">
+            <div class="surface panel-box">
+              <h2 data-i18n="java_runtimes_title">Algılanan Java Sürümleri</h2>
+              <div id="java-runtimes-list" class="runtimes-list"></div>
+            </div>
+
+            <div class="surface panel-box">
+              <h2 data-i18n="azure_title">Microsoft OAuth Client ID</h2>
+              <p class="muted" data-i18n="azure_desc">Microsoft girişi için kendi Azure (Microsoft Entra) Uygulama Kimliğinizi girebilirsiniz.</p>
+              <div class="form-group">
+                <label for="set-client-id">Application (Client) ID</label>
+                <input type="text" id="set-client-id" class="text-input" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
+              </div>
+              <ol class="azure-steps">
+                <li data-i18n="azure_step1">portal.azure.com → App registrations → New registration açın.</li>
+                <li data-i18n="azure_step2">"Personal Microsoft accounts only" seçin ve Public client flows'u aktif edin.</li>
+                <li data-i18n="azure_step3">Application (client) ID değerini yukarıya yapıştırıp kaydedin.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: CREATE INSTANCE -->
+  <div class="modal-backdrop hidden" id="modal-create-instance">
+    <div class="modal-card surface">
+      <div class="modal-header">
+        <h3 data-i18n="create_instance_title">Yeni Profil Oluştur</h3>
+        <button class="tb-btn" id="btn-close-create-modal" aria-label="Kapat">
+          <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round">
+            <line x1="2.5" y1="2.5" x2="9.5" y2="9.5" />
+            <line x1="9.5" y1="2.5" x2="2.5" y2="9.5" />
+          </svg>
+        </button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="new-inst-name" data-i18n="instance_name">Profil Adı</label>
+          <input type="text" id="new-inst-name" class="text-input" placeholder="TBLauncher Fabric 1.21.4" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="new-inst-loader" data-i18n="mod_loader">Mod Loader</label>
+            <select id="new-inst-loader" class="select-input">
+              <option value="fabric">Fabric</option>
+              <option value="neoforge">NeoForge</option>
+              <option value="forge">Forge</option>
+              <option value="quilt">Quilt</option>
+              <option value="vanilla">Vanilla</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="new-inst-mc" data-i18n="mc_version">Minecraft Sürümü</label>
+            <select id="new-inst-mc" class="select-input"></select>
+          </div>
+        </div>
+        <div class="form-group" id="new-inst-loader-ver-group">
+          <label for="new-inst-loader-ver" data-i18n="loader_version">Loader Sürümü</label>
+          <select id="new-inst-loader-ver" class="select-input"></select>
+        </div>
+        <div class="form-group">
+          <label for="new-inst-gamedir" data-i18n="launch_folder_label">Başlatma Klasörü</label>
+          <div class="input-with-btn">
+            <input type="text" id="new-inst-gamedir" class="text-input flex-1" data-i18n-placeholder="launch_folder_placeholder" placeholder="Varsayılan izole klasör (.tblauncher/instances/...)" />
+            <button type="button" id="btn-browse-new-gamedir" class="btn-secondary" data-i18n="browse_btn">Gözat</button>
+          </div>
+          <div class="preset-row">
+            <button type="button" id="btn-preset-new-isolated" class="chip-btn" data-i18n="preset_isolated">İzole Klasör</button>
+            <button type="button" id="btn-preset-new-mc" class="chip-btn" data-i18n="preset_minecraft">.minecraft Kullan</button>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-confirm-create-instance" class="btn-primary flex-1" data-i18n="create_btn">Oluştur</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MODRINTH VERSION PICKER -->
+  <div class="modal-backdrop hidden" id="modal-mod-versions">
+    <div class="modal-card modal-wide surface">
+      <div class="modal-header">
+        <div class="row-gap">
+          <img id="mv-mod-icon" class="mod-icon small-icon" src="/assets/logo.png" alt="" decoding="async" />
+          <div>
+            <h3 id="mv-mod-title">Mod Sürümü Seç</h3>
+            <div class="muted" id="mv-mod-author"></div>
+          </div>
+        </div>
+        <button class="tb-btn" id="btn-close-mv-modal" aria-label="Kapat">
+          <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round">
+            <line x1="2.5" y1="2.5" x2="9.5" y2="9.5" />
+            <line x1="9.5" y1="2.5" x2="2.5" y2="9.5" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="store-row">
+        <div class="form-group flex-1">
+          <label for="mv-target-instance" data-i18n="target_instance">Hedef Profil</label>
+          <select id="mv-target-instance" class="select-input"></select>
+        </div>
+        <div class="form-group">
+          <label for="mv-filter-mc" data-i18n="mc_version">Minecraft Sürümü</label>
+          <select id="mv-filter-mc" class="select-input"></select>
+        </div>
+        <div class="form-group">
+          <label for="mv-filter-loader" data-i18n="mod_loader">Loader</label>
+          <select id="mv-filter-loader" class="select-input"></select>
+        </div>
+        <div class="form-group">
+          <label for="mv-filter-channel" data-i18n="channel_label">Kanal</label>
+          <select id="mv-filter-channel" class="select-input">
+            <option value="" data-i18n="all_option">Tümü</option>
+            <option value="release">Release</option>
+            <option value="beta">Beta</option>
+            <option value="alpha">Alpha</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mv-compat-notice hidden" id="mv-compat-notice"></div>
+
+      <div class="mv-list" id="mv-version-list"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: MICROSOFT DEVICE CODE -->
+  <div class="modal-backdrop hidden" id="modal-ms-auth">
+    <div class="modal-card surface">
+      <div class="modal-header">
+        <h3 data-i18n="ms_login_title">Microsoft Hesabı ile Giriş</h3>
+        <button class="tb-btn" id="btn-close-ms-modal" aria-label="Kapat">
+          <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round">
+            <line x1="2.5" y1="2.5" x2="9.5" y2="9.5" />
+            <line x1="9.5" y1="2.5" x2="2.5" y2="9.5" />
+          </svg>
+        </button>
+      </div>
+      <div class="ms-auth-body">
+        <p class="muted" data-i18n="ms_login_instructions">Aşağıdaki kodu kopyalayın ve açılan Microsoft doğrulama sayfasına girin:</p>
+        <div class="device-code-box" id="ms-device-code">---- ----</div>
+        <div class="btn-row">
+          <button id="btn-copy-ms-code" class="btn-secondary flex-1" data-i18n="copy_code">Kodu Kopyala</button>
+          <button id="btn-open-ms-url" class="btn-primary flex-1" data-i18n="open_browser">Tarayıcıda Aç</button>
+        </div>
+        <div class="ms-waiting">
+          <span class="spinner"></span>
+          <span id="ms-auth-status" data-i18n="ms_waiting">Microsoft doğrulaması bekleniyor...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SMART CRASH ANALYZER -->
+  <div class="modal-backdrop hidden" id="modal-crash-report">
+    <div class="modal-card modal-wide surface crash-modal-card">
+      <div class="modal-header">
+        <div class="row-gap">
+          <span class="crash-badge-icon">!</span>
+          <div>
+            <h3 id="crash-modal-title">Oyun Çökme Analizi</h3>
+            <div class="muted" id="crash-modal-meta"></div>
+          </div>
+        </div>
+        <button class="tb-btn" id="btn-close-crash-modal" aria-label="Kapat">
+          <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round">
+            <line x1="2.5" y1="2.5" x2="9.5" y2="9.5" />
+            <line x1="9.5" y1="2.5" x2="2.5" y2="9.5" />
+          </svg>
+        </button>
+      </div>
+      <div class="crash-diagnosis-box" id="crash-modal-summary"></div>
+      <pre class="crash-snippet-box" id="crash-modal-snippet"></pre>
+      <div class="crash-mclogs-row hidden" id="crash-mclogs-link-row">
+        <span class="muted" data-i18n="mclogs_uploaded_label">Paylaşım Bağlantısı:</span>
+        <button type="button" id="crash-mclogs-chip" class="mclogs-link-chip"></button>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="btn-crash-smart-fix" class="btn-primary hidden"></button>
+        <button type="button" id="btn-crash-mclogs" class="btn-secondary btn-accent-outline" data-i18n="crash_upload_mclogs">mclo.gs'ye Yükle &amp; Kopyala</button>
+        <button type="button" id="btn-crash-view-console" class="btn-secondary" data-i18n="view_full_console">Konsolu Aç</button>
+        <button type="button" id="btn-crash-copy" class="btn-secondary" data-i18n="copy_logs">Kopyala</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL-WINDOW DRAG & DROP AUTO-INSTALL OVERLAY -->
+  <div class="drop-overlay" id="drop-overlay" aria-hidden="true">
+    <div class="drop-overlay-card">
+      <div class="drop-overlay-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M24 31V11" />
+          <polyline points="15,20 24,11 33,20" />
+          <path d="M9 32v4a4 4 0 0 0 4 4h22a4 4 0 0 0 4-4v-4" />
+        </svg>
+      </div>
+      <h2 class="drop-overlay-title" data-i18n="drop_install_title">Bırak ve Kur</h2>
+      <p class="drop-overlay-sub" data-i18n="drop_install_desc">Mod (.jar), Shader / Kaynak Paketi (.zip) veya Skin (.png)</p>
+      <div class="drop-overlay-target" id="drop-overlay-target"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js?v=11"></script>
+</body>
+</html>

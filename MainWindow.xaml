@@ -1,0 +1,26 @@
+﻿<Window x:Class="TLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="TBLauncher"
+        Icon="pack://application:,,,/assets/tblauncher.ico"
+        Width="1200"
+        Height="760"
+        MinWidth="960"
+        MinHeight="620"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#040b16">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0"
+                      ResizeBorderThickness="6"
+                      GlassFrameThickness="0"
+                      CornerRadius="0"
+                      UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Grid x:Name="RootGrid" Background="#040b16">
+        <wv2:WebView2 x:Name="MainWebView" AllowExternalDrop="True" />
+    </Grid>
+</Window>
