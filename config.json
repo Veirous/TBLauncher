@@ -1,6 +1,6 @@
 {
   "features": {
-    "play": true,
+    "play": false,
     "newprofile": true,
     "instances": true,
     "accounts": true,
