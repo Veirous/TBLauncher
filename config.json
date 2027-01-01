@@ -6,7 +6,7 @@
     "accounts": true,
     "mods": true,
     "servers": false,
-    "gallery": true,
+    "gallery": false,
     "console": true,
     "settings": true,
     "solar": true
