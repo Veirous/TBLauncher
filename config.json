@@ -2,7 +2,7 @@
   "features": {
     "play": true,
     "newprofile": false,
-    "instances": true,
+    "instances": false,
     "accounts": true,
     "mods": true,
     "servers": false,
