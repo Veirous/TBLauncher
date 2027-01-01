@@ -11,6 +11,8 @@
     "settings": true,
     "solar": true
   },
-  "accent": "#d13d3d",
+  "accent": "#ffffff",
+  "textColor": "#f5f5f5",
+  "font": "Comic Sans MS",
   "announcement": "Happy New Year!! 2027"
 }
