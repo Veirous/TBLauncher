@@ -1,9 +1,14 @@
 {
   "features": {
+    "play": true,
+    "newprofile": true,
+    "instances": true,
+    "accounts": true,
     "mods": false,
     "servers": false,
     "gallery": false,
     "console": false,
+    "settings": true,
     "solar": false
   },
   "accent": "#7141b9",
