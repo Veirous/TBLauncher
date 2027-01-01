@@ -5,7 +5,7 @@
     "instances": true,
     "accounts": true,
     "mods": true,
-    "servers": false,
+    "servers": true,
     "gallery": true,
     "console": true,
     "settings": true,
