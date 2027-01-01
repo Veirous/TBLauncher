@@ -1,7 +1,7 @@
 {
   "features": {
     "play": true,
-    "newprofile": true,
+    "newprofile": false,
     "instances": true,
     "accounts": true,
     "mods": true,
