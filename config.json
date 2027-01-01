@@ -1,0 +1,11 @@
+{
+  "features": {
+    "mods": true,
+    "servers": true,
+    "gallery": true,
+    "console": true,
+    "solar": true
+  },
+  "accent": "#62b840",
+  "announcement": ""
+}
