@@ -1,16 +1,16 @@
 {
   "features": {
-    "play": true,
-    "newprofile": true,
-    "instances": true,
-    "accounts": true,
+    "play": false,
+    "newprofile": false,
+    "instances": false,
+    "accounts": false,
     "mods": false,
     "servers": false,
     "gallery": false,
     "console": false,
-    "settings": true,
+    "settings": false,
     "solar": false
   },
-  "accent": "#7141b9",
-  "announcement": ""
+  "accent": "#ffffff",
+  "announcement": "Selam"
 }
