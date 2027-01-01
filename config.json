@@ -1,10 +1,10 @@
 {
   "features": {
-    "mods": true,
+    "mods": false,
     "servers": false,
     "gallery": false,
-    "console": true,
-    "solar": true
+    "console": false,
+    "solar": false
   },
   "accent": "#7141b9",
   "announcement": ""
