@@ -4,7 +4,7 @@
     "newprofile": true,
     "instances": true,
     "accounts": true,
-    "mods": true,
+    "mods": false,
     "servers": false,
     "gallery": false,
     "console": true,
