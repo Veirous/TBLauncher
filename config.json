@@ -5,8 +5,8 @@
     "instances": true,
     "accounts": true,
     "mods": true,
-    "servers": false,
-    "gallery": false,
+    "servers": true,
+    "gallery": true,
     "console": true,
     "settings": true,
     "solar": true
